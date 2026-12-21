@@ -1,4 +1,4 @@
-# name: Build APK
+name: Build APK
 
 on:
   workflow_dispatch:
@@ -11,20 +11,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup JDK
-        uses: actions/setup-java@v4
+      - name: Extract Project ZIP
+        run: |
+          unzip -o FriendsPhotography_Project.zip
+          ls -la
+          ls -la app
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+      - name: Setup Gradl7e
+        uses: gradle/actions/setup-gradle@v5
 
       - name: Build APK
-        run: ./gradlew assembleDebug
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: FriendsPhotography-APK
-          path: '**/build/outputs/apk/debug/*.apk'
+          path: app/build/outputs/apk/debug/*.apk
