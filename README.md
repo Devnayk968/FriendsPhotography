@@ -23,7 +23,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Gradl7e
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
 
       - name: Build APK
